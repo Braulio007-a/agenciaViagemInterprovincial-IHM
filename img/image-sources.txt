@@ -1,0 +1,17 @@
+Imagens reais usadas no site
+
+- service-standard.jpg / error-route.jpg: Unsplash, autocarro em estrada. Fonte de busca: https://unsplash.com/s/photos/bus-travel
+- service-executivo.jpg: Unsplash, interior de autocarro por nina (@ensme). Página: https://unsplash.com/photos/a-row-of-seats-in-a-bus-with-a-sky-background-xhGoslHNDP8
+- service-fretamento.jpg / newsletter-viagens.jpg: Unsplash, passageiros em autocarro. Fonte de busca: https://unsplash.com/s/photos/bus-travel
+- service-encomendas.jpg: Unsplash, encomendas em carrinha por Claudio Schwarz. Página: https://unsplash.com/photos/brown-cardboard-boxes-on-brown-cardboard-box-a85IYeAXgxU
+
+As imagens foram baixadas e otimizadas localmente para reduzir dependência externa e melhorar performance.
+
+Tourist route images added for routes/gallery/blog:
+- route-benguela-baia-azul.jpg: Baia azul Benguela.JPG - Wikimedia Commons (CC0) - https://commons.wikimedia.org/wiki/File:Baia_azul_Benguela.JPG
+- route-luanda-miradouro-lua.jpg: Miradouro da Lua (Angola).jpg - Wikimedia Commons (CC0) - https://commons.wikimedia.org/wiki/File:Miradouro_da_Lua_(Angola).jpg
+- route-luanda-fortaleza.jpg: Agostinho Neto Mausoleum through gateway at Fortaleza de Sao Miguel.jpg - Wikimedia Commons (Public domain) - https://commons.wikimedia.org/wiki/File:Agostinho_Neto_Mausoleum_through_gateway_at_Fortaleza_de_S%C3%A3o_Miguel.jpg
+- route-malanje-kalandula.jpg: Kalandula waterfalls of the Lucala-River in Malange, Angola.JPG - Wikimedia Commons (CC0) - https://commons.wikimedia.org/wiki/File:Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG
+- route-lubango-serra-leba.jpg: Serra da Leba-Road.jpg - Wikimedia Commons (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Serra_da_Leba-Road.jpg
+- route-lubango-tundavala.jpg: Tundavala Gap.jpg - Wikimedia Commons (CC BY 2.0) - https://commons.wikimedia.org/wiki/File:Tundavala_Gap.jpg
+- map-preview-sede.svg: ilustração vetorial local criada para pré-visualização da sede em Luanda.

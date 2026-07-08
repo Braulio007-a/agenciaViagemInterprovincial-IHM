@@ -9,5 +9,11 @@
 window.ANGOLATRANS_CONFIG = Object.assign({
     googleAnalyticsId: "",
     metaPixelId: "",
-    googleMapsApiKey: "AIzaSyCe9sE7ePFa6_wVECAC_gX_pOLS97kEOz8"
+    googleMapsApiKey: "AIzaSyCe9sE7ePFa6_wVECAC_gX_pOLS97kEOz8",
+    socialLinks: {
+        facebook: "https://www.facebook.com/angolatransviagens",
+        instagram: "https://www.instagram.com/angolatransviagens",
+        linkedin: "https://www.linkedin.com/company/angolatransviagens",
+        whatsapp: "https://wa.me/244927524657"
+    }
 }, window.ANGOLATRANS_CONFIG || {});

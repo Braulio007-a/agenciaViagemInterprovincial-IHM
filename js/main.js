@@ -166,6 +166,148 @@ window.ANGOLATRANS_CONFIG = Object.assign({
         });
     }
 
+    const sliders = [];
+
+    function createSlider(slider) {
+        const viewport = qs(".slider__viewport", slider);
+        const content = viewport ? viewport.firstElementChild : null;
+        if (!viewport || !content) return null;
+
+        const prev = qs(".slider__control--prev", slider);
+        const next = qs(".slider__control--next", slider);
+        const indicators = qs(".slider__indicators", slider);
+        const autoplay = slider.dataset.autoplay === "true";
+        let pageCount = 1;
+        let currentPage = 0;
+        let animationFrame = null;
+        let autoplayTimer = null;
+
+        function getPageCount() {
+            return Math.max(1, Math.ceil(content.scrollWidth / viewport.clientWidth));
+        }
+
+        function updateControlState() {
+            if (prev) prev.disabled = currentPage <= 0;
+            if (next) next.disabled = currentPage >= pageCount - 1;
+        }
+
+        function setActiveIndicator() {
+            if (!indicators) return;
+            qsa("button", indicators).forEach((button, index) => {
+                button.classList.toggle("slider__indicator--active", index === currentPage);
+            });
+        }
+
+        function createIndicators() {
+            if (!indicators) return;
+            indicators.innerHTML = "";
+            if (pageCount <= 1) return;
+
+            for (let index = 0; index < pageCount; index += 1) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "slider__indicator";
+                if (index === currentPage) button.classList.add("slider__indicator--active");
+                button.addEventListener("click", () => {
+                    goToPage(index);
+                    resetAuto();
+                });
+                indicators.appendChild(button);
+            }
+        }
+
+        function goToPage(page) {
+            page = Math.max(0, Math.min(pageCount - 1, page));
+            viewport.scrollTo({ left: page * viewport.clientWidth, behavior: "smooth" });
+            currentPage = page;
+            updateControlState();
+            setActiveIndicator();
+        }
+
+        function refresh() {
+            pageCount = getPageCount();
+            if (currentPage >= pageCount) currentPage = pageCount - 1;
+            updateControlState();
+            createIndicators();
+            setActiveIndicator();
+            goToPage(currentPage);
+        }
+
+        function onScroll() {
+            if (animationFrame) return;
+            animationFrame = requestAnimationFrame(() => {
+                const page = Math.round(viewport.scrollLeft / viewport.clientWidth);
+                if (page !== currentPage) {
+                    currentPage = page;
+                    updateControlState();
+                    setActiveIndicator();
+                }
+                animationFrame = null;
+            });
+        }
+
+        function startAuto() {
+            if (!autoplay || pageCount <= 1) return;
+            stopAuto();
+            autoplayTimer = window.setInterval(() => {
+                goToPage((currentPage + 1) % pageCount);
+            }, 5000);
+        }
+
+        function stopAuto() {
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        }
+
+        function resetAuto() {
+            if (!autoplay) return;
+            stopAuto();
+            startAuto();
+        }
+
+        if (prev) prev.addEventListener("click", () => { goToPage(currentPage - 1); resetAuto(); });
+        if (next) next.addEventListener("click", () => { goToPage(currentPage + 1); resetAuto(); });
+        viewport.addEventListener("scroll", onScroll, { passive: true });
+        viewport.addEventListener("pointerdown", stopAuto);
+        window.addEventListener("resize", refresh);
+
+        refresh();
+        if (autoplay) {
+            startAuto();
+            slider.addEventListener("mouseenter", stopAuto);
+            slider.addEventListener("mouseleave", startAuto);
+        }
+
+        return { refresh };
+    }
+
+    function refreshSliders() {
+        sliders.forEach((slider) => {
+            if (slider && typeof slider.refresh === "function") slider.refresh();
+        });
+    }
+
+    function setupSliders() {
+        qsa("[data-slider]").forEach((slider) => {
+            const instance = createSlider(slider);
+            if (instance) sliders.push(instance);
+        });
+    }
+
+    function setupSocialLinks() {
+        const urls = config.socialLinks || {};
+        qsa(".social-links a, .contact-socials a").forEach((link) => {
+            const key = link.dataset.social || link.textContent.trim().toLowerCase();
+            if (urls[key]) {
+                link.href = urls[key];
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
+        });
+    }
+
     function setupGallery() {
         const filters = qsa("[data-filter]");
         const items = qsa(".gallery-item[data-category]");
@@ -180,6 +322,7 @@ window.ANGOLATRANS_CONFIG = Object.assign({
                 items.forEach((item) => {
                     item.hidden = filter !== "todos" && item.dataset.category !== filter;
                 });
+                refreshSliders();
             });
         });
         const more = qs("[data-gallery-more]");
@@ -244,6 +387,15 @@ window.ANGOLATRANS_CONFIG = Object.assign({
             map.classList.add("map-preview--active");
             canvas.removeAttribute("aria-hidden");
             if (fallback) fallback.setAttribute("hidden", "hidden");
+
+            setTimeout(() => {
+                const errorOverlay = map.querySelector(".gm-err-container, .gm-err-bottom, .gm-err-card");
+                if (errorOverlay) {
+                    map.classList.remove("map-preview--active");
+                    map.classList.add("map-preview--fallback");
+                    if (fallback) fallback.removeAttribute("hidden");
+                }
+            }, 600);
         };
 
         const script = document.createElement("script");
@@ -289,6 +441,8 @@ window.ANGOLATRANS_CONFIG = Object.assign({
         setupTheme();
         setupBackToTop();
         setupForms();
+        setupSocialLinks();
+        setupSliders();
         setupGallery();
         setupFaqFilters();
         setupGoogleMaps();
